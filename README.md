@@ -1,232 +1,80 @@
-## Introducción
-Este proyecto es una herramienta interactiva diseñada para visualizar y comparar dos de los algoritmos de asignación de memoria más comunes en los Sistemas Operativos: Best Fit (Mejor Ajuste) y Worst Fit (Peor Ajuste).
-El simulador permite gestionar bloques de memoria de tamaño variable y observar en tiempo real cómo se distribuyen los procesos entrantes, calculando automáticamente la fragmentación interna y externa resultante para determinar qué algoritmo es más eficiente.
+<p align="center">
+  <img src="docs/assets/banner.svg" alt="Best Fit y Worst Fit: simulador de asignación de memoria. El mismo proceso llena un hueco pequeño en una columna de memoria y deja espacio libre en el hueco grande de la otra." width="100%">
+</p>
 
----
-## Instrucciones
-1. Configurar la Memoria: En el panel de control, ingrese los tamaños de los bloques de memoria disponibles separados por comas (ej. 100, 500, 200).
+# Simulador de Best Fit y Worst Fit
 
-2. Definir los Procesos: Ingrese los tamaños de los procesos que desea asignar (ej. 212, 417, 112).
+[![Demo en GitHub Pages](https://img.shields.io/badge/demo-GitHub%20Pages-lightgrey)](https://joako601.github.io/Simulador-HTML-Interactivo/)
+[![Licencia MIT](https://img.shields.io/badge/licencia-MIT-lightgrey)](LICENSE)
 
-3. Inicializar: Haga clic en "Inicializar Memoria" para preparar los espacios.
+Este simulador es una página web que reparte los mismos procesos con dos algoritmos de asignación de
+memoria, para quien estudia sistemas operativos.
 
-4. Ejecutar: Puede elegir entre "Ejecutar Simulación" para ver todo el proceso automático o "Paso a Paso" para analizar cada asignación individualmente.
+Muestra los dos resultados lado a lado, así que se ve en qué bloque cae cada proceso y cuál se queda sin
+lugar. Es un proyecto escolar de la materia de Sistemas Operativos.
 
-¿Qué se va a observar?
+**[Abrir el simulador](https://joako601.github.io/Simulador-HTML-Interactivo/)**
 
-Animaciones en tiempo real: los bloques cambian de color (Azul para libre, Rojo/Naranja para ocupado) cuando un proceso es asignado.
+<p align="center">
+  <img src="docs/assets/simulacion.png" alt="Ejemplo inicial terminado: Best Fit asigna los cuatro procesos y deja 533 KB libres; Worst Fit asigna tres y deja 959 KB libres" width="640">
+</p>
 
-Barras de progreso: la representación visual dentro de cada bloque que muestra el porcentaje de espacio utilizado.
+## Los algoritmos
 
-Lista de procesos: un indicador que muestra qué procesos han sido asignados exitosamente y cuáles están en espera.
+- **Best Fit (mejor ajuste)** coloca el proceso en el bloque más pequeño en el que cabe.
+- **Worst Fit (peor ajuste)** lo coloca en el bloque con más espacio libre.
 
-¿Qué significan los resultados?
+En el ejemplo inicial, Worst Fit pone los procesos de 212 y 112 KB en el bloque de 600 KB. Cuando llega el
+de 426 KB, ningún bloque tiene espacio suficiente. Best Fit dejó libre ese bloque y sí puede asignarlo.
 
-Fragmentación: Es el espacio sobrante dentro de los bloques que no puede ser utilizado por otros procesos en ese momento.
+## Qué hace
 
-Análisis Comparativo: El sistema resaltará en verde el algoritmo que logró una menor fragmentación total, indicando un uso más optimizado de los recursos.
+- **Acepta tus datos.** Escribes los tamaños de los bloques y de los procesos, en KB y separados por comas.
+- **Avanza solo o paso a paso.** Puedes ver la simulación completa o asignar un proceso cada vez.
+- **Muestra cada bloque.** Indica qué procesos contiene, cuánto está usado y cuánto queda libre.
+- **Compara los resultados.** Cuenta los procesos asignados y la memoria libre, y resalta en verde el
+  algoritmo que dejó menos.
 
----
-## Explicación de los algortimos
+## Inicio rápido
 
-Best Fit (Mejor Ajuste) este algoritmo recorre toda la lista de bloques de memoria y coloca el proceso en el bloque más pequeño disponible que sea lo suficientemente grande para contenerlo.
+Solo necesitas un navegador. Usa la
+[versión publicada](https://joako601.github.io/Simulador-HTML-Interactivo/) o descarga el proyecto y abre
+`index.html`:
 
-Worst Fit (Peor Ajuste)  es todo lo contrario, este algoritmo asigna el proceso al bloque más grande disponible.
+```bash
+git clone https://github.com/Joako601/Simulador-HTML-Interactivo.git
+cd Simulador-HTML-Interactivo
+```
 
----
-## Reflexión
+1. Cambia los tamaños o deja los del ejemplo.
+2. Pulsa **Inicializar Memoria**.
+3. Pulsa **Ejecutar Simulación** o **Paso a Paso**.
 
-Este actividad me gusto porque poniamos en pratica lo que vimos en clase con programacion (por lo que ingrese a la carrera) y permite que se entienda de una manera mas didactica el hecho de como funcionan los algoritmos aparte de mejorar mis habilidades en la programacion porque tuve que investigar como se hacia
+Funciona bien si, con el ejemplo inicial, Best Fit termina con 4 procesos asignados y Worst Fit con 3.
 
----
-## Referencias
-[1] Ann Mciver, Ida M. Flynn, "Understanding Operating Systems". Course Technology,
-Cengage Learning, 2011.
+Todo el código está en [`index.html`](index.html): HTML, CSS y JavaScript, sin dependencias.
 
-[2] Tanenbau, andrew S, "Sistemas Operativos Modernos". Pearson Educacion, 2009.
+## Limitaciones conocidas
 
-[3] Abraham Silberschatz, Peter B. Gael, Greg Gagne, "Fundamentos De Sistemas Operativos".
-Mc Graw Hill, 2005.
+- Lo que la página llama "fragmentación" es toda la memoria libre, incluidos los bloques sin usar. No
+  separa fragmentación interna y externa.
+- Los procesos no terminan ni liberan memoria.
+- Acepta tamaños negativos, que dan resultados sin sentido.
+- Pulsar **Ejecutar Simulación** antes de que termine la anterior mezcla las dos.
+- Después de **Limpiar** hay que pulsar **Inicializar Memoria** antes de usar **Paso a Paso**.
+- No tiene pruebas automáticas.
 
-[4] J. Carretero, P. De Miguel, F. García y F. Pérez, "Sistemas Operativos Una vision aplicada".
-Mc Graw Hill, 2001.
+## Documentación
 
----
-## Uso de IA:
+- [Actividad escolar](docs/actividad.md): contexto, reflexión y referencias.
+- [Uso de IA](docs/uso-de-ia.md): la conversación con ChatGPT declarada para la actividad.
 
-Nombre del estudiante: Joaquin Uriona
+## Autor
 
-IA utilizada: Chatgpt
+**Joaquin Uriona**, Backend Developer Jr. Autor del simulador, desarrollado como proyecto escolar.
+[GitHub](https://github.com/Joako601) · [LinkedIn](https://www.linkedin.com/in/joaquin-uriona-3b47133ab/)
 
-Fecha de uso: 2026-02-14
+## Licencia
 
-Propósito: inspiracion
-
-Prompt utilizado:
-
-hola queria chargpt, querria ver si me podrias ayudar tirando ideas de como podria hacer este punto
-de mi tarea, solo ideas pra inspitacion, este es el punto: Simulador HTML Interactivo Crear una
-página HTML interactiva que simule los algoritmos Best Fit y Worst Fit Debe incluir: Interfaz visual
-para configurar memoria y procesos Animación de asignación de memoria Cálculo de fragmentación
-Comparación entre ambos algoritmos. solo necesito eso y nada mas
-
-Archivos suministrados: N/A
-
-Respuesta en crudo (raw):
-
-Claro ��. Acá tenés ideas de inspiración (no implementación) para encarar el Simulador HTML Interactivo
-
-de Best Fit y Worst Fit, organizadas por cada requisito del punto.
-
-1. Interfaz visual para configurar memoria y procesos
-
-Ideas:
-
-Representar la memoria como una barra horizontal dividida en bloques (particiones libres).
-
-Usar inputs numéricos para:
-
-Tamaño total de la memoria.
-
-Tamaño de cada bloque libre (lista editable).
-
-Tamaño de los procesos a cargar (uno por uno o en lista).
-
-Botones:
-
-“Agregar proceso”
-
-“Ejecutar Best Fit”
-
-“Ejecutar Worst Fit”
-
-Colores distintos:
-
-Gris → memoria libre
-
-Verde/Azul → bloques asignados
-
-Rojo → fragmentación
-
-2. Animación de asignación de memoria
-
-Ideas:
-
-Mostrar el proceso “moviendo” visualmente hacia el bloque elegido.
-
-Resaltar temporalmente:
-
-En Best Fit: el bloque libre más pequeño que alcance.
-
-En Worst Fit: el bloque libre más grande.
-
-Usar:
-
-Transiciones CSS (transition) para que la asignación no sea instantánea.
-
-Un pequeño delay entre procesos para que se vea el paso a paso.
-
-Mostrar mensajes tipo:
-
-“Proceso P3 asignado al bloque de 120 KB (Best Fit)”.
-
-4. Cálculo de fragmentación
-
-Ideas:
-
-Mostrar:
-
-Fragmentación interna: espacio desperdiciado dentro de bloques asignados.
-
-Fragmentación externa: suma de bloques libres no contiguos.
-
-Presentarlo como:
-
-Número total (ej. “Fragmentación: 45 KB”).
-
-Porcentaje sobre la memoria total.
-
-Visual:
-
-Rayas o sombreado dentro de los bloques para indicar espacio desperdiciado.
-
-Actualizar el cálculo después de cada asignación.
-
-5. Comparación entre Best Fit y Worst Fit
-
-Ideas:
-
-Dividir la pantalla en dos columnas:
-
-Izquierda → Best Fit
-
-Derecha → Worst Fit
-
-Usar los mismos procesos y memoria inicial para ambos.
-
-Comparar:
-
-Fragmentación total
-
-Cantidad de procesos asignados
-
-Espacio libre restante
-
-Mostrar una conclusión automática:
-
-“Best Fit generó menos fragmentación interna”
-
-“Worst Fit dejó bloques libres más grandes”
-
-Opcional: gráfico simple (barras) comparando fragmentación.
-
-Idea general de enfoque
-
-Pensalo como un laboratorio visual de Sistemas Operativos:
-
-El usuario configura memoria y procesos.
-
-Ve cómo el algoritmo decide.
-
-Observa las consecuencias (fragmentación).
-
-Compara resultados de forma clara y visual.
-
-Si después querés, puedo ayudarte a:
-
-Bajar estas ideas a un mockup
-
-Armar la estructura HTML/CSS
-
-O traducirlo a lenguaje más académico para entregar la tarea ��
-
----
-
-## 📧 Contacto
-
-- *Email Institucional:* joaquin.uriona@tecdesoftware.edu.mx
-- *GitHub:* Joako601(https://github.com/Joako601)
-
----
-
-<div align="center">
-
-## 📄 Licencia
-
-Este proyecto es parte de las actividades académicas del *Tecnológico de Software* y está bajo la licencia MIT.
-
-<div align="center">
-
----
-
-<div align="center">
-  
-## ✨ Autor
-
-<div align="center">
-
-*⭐ Si te gustó este proyecto, dale una estrella ⭐*
-
-Hecho con 💙 por Joaquin Uriona - 2026
-
-</div>
+Publicado con la [licencia MIT](LICENSE): puedes usar, modificar, distribuir y vender el código si
+conservas el aviso de copyright.
