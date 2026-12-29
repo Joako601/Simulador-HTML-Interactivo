@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 300" width="1200" height="300" role="img" aria-labelledby="t d">
+  <title id="t">Best Fit y Worst Fit: simulador de asignación de memoria</title>
+  <desc id="d">A la izquierda, el nombre y la frase. A la derecha, dos columnas de memoria con un hueco pequeño y uno grande. El mismo proceso llena el hueco pequeño en la primera y deja espacio libre en el grande de la segunda.</desc>
+  <style>
+    text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", Helvetica, Arial, sans-serif; }
+  </style>
+  <rect width="1200" height="300" rx="24" fill="#111111"/>
+
+  <text x="64" y="146" font-size="78" font-weight="700" letter-spacing="-2" fill="#F5F5F7">Best Fit y Worst Fit</text>
+  <text x="68" y="212" font-size="38" fill="#A1A1A6">Simulador de asignación de memoria</text>
+
+  <!-- El mismo proceso en cada columna -->
+  <rect x="904" y="68" width="76" height="44" rx="4" fill="#FFD60A"/>
+  <rect x="1048" y="136" width="76" height="44" rx="4" fill="#FFD60A"/>
+
+  <!-- Memoria: un hueco pequeño arriba y uno grande abajo -->
+  <g fill="none" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
+    <path stroke="#8E8E93" d="M892 124H992M1036 124H1136"/>
+    <rect x="892" y="56" width="100" height="188" rx="8" stroke="#F5F5F7"/>
+    <rect x="1036" y="56" width="100" height="188" rx="8" stroke="#F5F5F7"/>
+  </g>
+</svg>
