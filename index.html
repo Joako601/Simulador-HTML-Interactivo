@@ -545,19 +545,33 @@
                 const processDiv = document.createElement('div');
                 processDiv.className = 'process-item';
                 
-                if (index < currentStep) {
-                    processDiv.classList.add('allocated');
-                } else {
-                    processDiv.classList.add('waiting');
-                }
+                const status = getProcessStatus(index);
+                processDiv.classList.add(status === 'Asignado' ? 'allocated' : 'waiting');
 
                 processDiv.innerHTML = `
                     <span><strong>Proceso ${index + 1}</strong> - ${size} KB</span>
-                    <span>${index < currentStep ? 'Asignado' : 'En espera'}</span>
+                    <span>${status}</span>
                 `;
 
                 container.appendChild(processDiv);
             });
+        }
+
+        function getProcessStatus(index) {
+            if (index >= currentStep) return 'En espera';
+
+            const isIn = blocks => blocks.some(block => block.processes.some(p => p.id === index + 1));
+            const inBestFit = isIn(bestFitBlocks);
+            const inWorstFit = isIn(worstFitBlocks);
+
+            if (inBestFit && inWorstFit) return 'Asignado';
+            if (inBestFit) return 'Solo en Best Fit';
+            if (inWorstFit) return 'Solo en Worst Fit';
+            return 'Sin espacio';
+        }
+
+        function countAllocated(blocks) {
+            return blocks.reduce((sum, block) => sum + block.processes.length, 0);
         }
 
         function bestFit(blocks, processSize, processId) {
@@ -609,8 +623,8 @@
         }
 
         function updateStats() {
-            const bestFitAllocated = processesData.slice(0, currentStep).length;
-            const worstFitAllocated = processesData.slice(0, currentStep).length;
+            const bestFitAllocated = countAllocated(bestFitBlocks);
+            const worstFitAllocated = countAllocated(worstFitBlocks);
             const bestFitFrag = calculateFragmentation(bestFitBlocks);
             const worstFitFrag = calculateFragmentation(worstFitBlocks);
 
