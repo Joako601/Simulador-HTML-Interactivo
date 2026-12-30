@@ -1,22 +1,56 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 300" width="1200" height="300" role="img" aria-labelledby="t d">
   <title id="t">Best Fit y Worst Fit: simulador de asignación de memoria</title>
-  <desc id="d">A la izquierda, el nombre y la frase. A la derecha, dos columnas de memoria con un hueco pequeño y uno grande. El mismo proceso llena el hueco pequeño en la primera y deja espacio libre en el grande de la segunda.</desc>
+  <desc id="d">La misma caja entra justa en una furgoneta pequeña y queda perdida en un camión enorme.</desc>
+  <defs>
+    <clipPath id="marco"><rect width="1200" height="300" rx="24"/></clipPath>
+    <clipPath id="campo"><path d="M742 0H1200V300H664Z"/></clipPath>
+    <pattern id="trama" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(32)"><circle cx="4.5" cy="4.5" r="2.5" fill="#A87408"/></pattern>
+  </defs>
   <style>
     text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", Helvetica, Arial, sans-serif; }
+    .caja { animation: resbala 6s ease-in-out infinite; }
+    @keyframes resbala { 0%, 12%, 88%, 100% { transform: translateX(0) } 30%, 42% { transform: translateX(26px) } 60%, 72% { transform: translateX(-54px) } }
+    @media (prefers-reduced-motion: reduce) { .caja { animation: none } }
   </style>
-  <rect width="1200" height="300" rx="24" fill="#111111"/>
 
-  <text x="64" y="146" font-size="78" font-weight="700" letter-spacing="-2" fill="#F5F5F7">Best Fit y Worst Fit</text>
-  <text x="68" y="212" font-size="38" fill="#A1A1A6">Simulador de asignación de memoria</text>
+  <g clip-path="url(#marco)">
+    <rect width="1200" height="300" fill="#111111"/>
+    <path d="M742 0H1200V300H664Z" fill="#F2C230"/>
+    <g clip-path="url(#campo)">
+      <!-- Suelo y sombras en trama de puntos -->
+      <path fill="#D9A21B" d="M640 254H1200V300H640Z"/>
+      <path fill="url(#trama)" d="M730 262H880L900 284H740ZM918 262H1200V290H936Z"/>
+      <path fill="#FBE08A" d="M660 292h50v4h-50zM770 292h60v4h-60zM890 292h60v4h-60zM1010 292h60v4h-60zM1130 292h60v4h-60z"/>
 
-  <!-- El mismo proceso en cada columna -->
-  <rect x="904" y="68" width="76" height="44" rx="4" fill="#FFD60A"/>
-  <rect x="1048" y="136" width="76" height="44" rx="4" fill="#FFD60A"/>
+      <!-- Furgoneta: la caja entra justa -->
+      <path fill="#1F6F78" d="M738 164a8 8 0 0 1 8-8h84v92h-92z"/>
+      <path fill="#185860" d="M738 236h92v12h-92z"/>
+      <rect x="749" y="169" width="70" height="68" fill="#12343A"/>
+      <rect x="753" y="173" width="62" height="62" fill="#B9793C"/><path fill="#8F5826" d="M799 173h16v62H753v-10h46z"/><rect x="775" y="173" width="13" height="62" fill="#E3BC84"/><rect x="759" y="207" width="26" height="16" rx="1" fill="#FBF3E4"/><path stroke="#5A3514" stroke-width="2" d="M763 213h17M763 218h11"/>
+      <path fill="#2A8A94" d="M830 176h28c8 0 12 6 15 14l7 20c8 2 10 8 10 14v24h-60z"/>
+      <path fill="#185860" d="M830 236h60v12h-60z"/>
+      <path fill="#CFE6E4" d="M840 186h17c5 0 7 4 9 9l5 15h-31z"/><path fill="#FFFFFF" opacity=".6" d="M846 186h8l-8 24h-6v-10z"/>
+      <circle cx="886" cy="224" r="4" fill="#FBF3E4"/>
+      <circle cx="764" cy="250" r="16" fill="#1F1A17"/><circle cx="764" cy="250" r="8.0" fill="#C9C1B4"/><circle cx="764" cy="250" r="3.2" fill="#5B534A"/><circle cx="860" cy="250" r="16" fill="#1F1A17"/><circle cx="860" cy="250" r="8.0" fill="#C9C1B4"/><circle cx="860" cy="250" r="3.2" fill="#5B534A"/>
 
-  <!-- Memoria: un hueco pequeño arriba y uno grande abajo -->
-  <g fill="none" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
-    <path stroke="#8E8E93" d="M892 124H992M1036 124H1136"/>
-    <rect x="892" y="56" width="100" height="188" rx="8" stroke="#F5F5F7"/>
-    <rect x="1036" y="56" width="100" height="188" rx="8" stroke="#F5F5F7"/>
+      <!-- Camion enorme: la misma caja queda perdida -->
+      <rect x="912" y="42" width="220" height="198" rx="6" fill="#B8402C"/>
+      <path fill="#8F2E1E" d="M912 226h220v14H912zM1116 42h10a6 6 0 0 1 6 6v192h-16z"/>
+      <rect x="924" y="56" width="192" height="168" fill="#2B1A16"/>
+      <path fill="#3A241E" d="M924 56h192l-26 22H950z"/><path fill="#1E110E" d="M1116 56v168l-26-20V78z"/><path fill="#4A3028" d="M924 224l26-20h140l26 20z"/>
+      <!-- Telarana -->
+      <g fill="none" stroke="#BBAEA4" stroke-width="1.6" opacity=".8"><path d="M924 56L968 92M924 56L980 68M924 56L938 108M944 60C944 68 940 74 930 77M962 64C960 78 950 90 934 95M974 67C972 84 958 100 937 105"/></g>
+      <path stroke="#BBAEA4" stroke-width="1.4" d="M960 84V108"/><circle cx="960" cy="112" r="4.5" fill="#BBAEA4"/>
+      <g class="caja"><rect x="1006" y="158" width="62" height="62" fill="#B9793C"/><path fill="#8F5826" d="M1052 158h16v62H1006v-10h46z"/><rect x="1028" y="158" width="13" height="62" fill="#E3BC84"/><rect x="1012" y="192" width="26" height="16" rx="1" fill="#FBF3E4"/><path stroke="#5A3514" stroke-width="2" d="M1016 198h17M1016 203h11"/></g>
+      <!-- Cabina -->
+      <path fill="#D9553D" d="M1138 116h40c12 0 18 8 22 18v106h-62z"/><path fill="#B8402C" d="M1138 226h62v14h-62z"/>
+      <path fill="#CFE6E4" d="M1148 130h28c8 0 12 6 16 16l8 26h-52z"/><path fill="#FFFFFF" opacity=".6" d="M1160 130h12l-14 42h-10v-6z"/>
+      <rect x="1148" y="186" width="16" height="5" rx="2" fill="#8F2E1E"/>
+      <circle cx="952" cy="246" r="22" fill="#1F1A17"/><circle cx="952" cy="246" r="11.0" fill="#C9C1B4"/><circle cx="952" cy="246" r="4.4" fill="#5B534A"/><circle cx="1004" cy="246" r="22" fill="#1F1A17"/><circle cx="1004" cy="246" r="11.0" fill="#C9C1B4"/><circle cx="1004" cy="246" r="4.4" fill="#5B534A"/><circle cx="1168" cy="246" r="22" fill="#1F1A17"/><circle cx="1168" cy="246" r="11.0" fill="#C9C1B4"/><circle cx="1168" cy="246" r="4.4" fill="#5B534A"/>
+    </g>
+
+    <text x="60" y="112" font-size="82" font-weight="800" letter-spacing="-3" fill="#F5F5F7">Best Fit</text>
+    <text x="60" y="192" font-size="82" font-weight="800" letter-spacing="-3" fill="#F2C230">Worst Fit</text>
+    <text x="63" y="248" font-size="34" fill="#A1A1A6">Simulador de asignación de memoria</text>
   </g>
 </svg>
