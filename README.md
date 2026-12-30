@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/assets/banner.svg" alt="Best Fit y Worst Fit: simulador de asignación de memoria. El mismo proceso llena un hueco pequeño en una columna de memoria y deja espacio libre en el hueco grande de la otra." width="100%">
+  <img src="docs/assets/banner.svg" alt="Best Fit y Worst Fit: simulador de asignación de memoria. La misma caja entra justa en una furgoneta pequeña y queda perdida en un camión enorme." width="100%">
 </p>
 
 # Simulador de Best Fit y Worst Fit
